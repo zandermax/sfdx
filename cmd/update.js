@@ -33,8 +33,11 @@ module.exports = {
     results[numResults++] = shell.exec('sfdx update')
 
     if (!argv.nolocal) {
-      const helpFile = joinPath(config.projectPath, 'docs', 'sfdx-help.txt')
-      const refFile = joinPath(config.projectPath, 'docs', 'sfdx-ref.txt')
+      const docsDir = joinPath(config.projectPath, 'docs')
+      fs.mkdirSync(docsDir, { recursive: true })
+
+      const helpFile = joinPath(docsDir, 'sfdx-help.txt')
+      const refFile = joinPath(docsDir, 'sfdx-ref.txt')
 
       if (!argv.quiet) console.log('Updating SFDX CLI reference file...')
       shell.exec('sfdx force:doc:commands:list > ' + refFile)
